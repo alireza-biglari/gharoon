@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin Name:       GHAROON (قارون)
+ * Plugin URI:        https://github.com/alireza-biglari/gharoon
  * Description:       نمایش قیمت لحظه‌ای طلای ۱۸ عیار، سکه، نقره، دلار و بیت‌کوین به تومان یا ریال در نوار ثابت بالا/پایین همه صفحات سایت و از طریق شورت‌کد [gharoon_prices].
  * Version:           1.0.9
  * Author:            Alireza Biglari, Fatemeh Barati
