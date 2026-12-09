@@ -1,0 +1,19 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g2-gold" x1="18" y1="14" x2="110" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#926c15"/>
+    </linearGradient>
+    <linearGradient id="g2-silver" x1="40" y1="24" x2="88" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 12 L106 28 C106 68 92 96 64 116 C36 96 22 68 22 28 Z M64 20 L30 33 C30 65 41 88 64 106 C87 88 98 65 98 33 Z" fill="url(#g2-gold)" fill-rule="evenodd"/>
+  <path d="M64 26 L92 37 C91 63 82 82 64 98 C46 82 37 63 36 37 Z" fill="url(#g2-gold)" fill-opacity="0.22"/>
+  <path d="M64 10 C70 24 66 38 56 52 C46 66 44 82 54 100 C40 84 38 64 48 48 C56 34 61 22 64 10 Z" fill="url(#g2-gold)"/>
+  <path d="M66 104 C60 90 64 76 74 62 C84 48 86 32 76 16 C90 32 92 52 82 68 C74 82 69 94 66 104 Z" fill="url(#g2-silver)"/>
+  <path d="M64 38 L72 56 L64 78 L56 56 Z" fill="url(#g2-silver)" fill-opacity="0.85"/>
+</svg>
