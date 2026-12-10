@@ -1,10 +1,10 @@
-=== GHAROON ===
+=== GHAROON (قارون) ===
 Contributors: alirezabgl
 Tags: gold price, silver price, currency ticker, iran gold, price ticker
 Requires at least: 5.8
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.9
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,27 +27,29 @@ Display live 18K gold, coin, silver, USD, and Bitcoin prices in Toman or Rial in
 
 == External services ==
 
-This plugin connects to external third-party APIs from your WordPress server (not from visitor browsers, unless custom AJAX refresh hits your own site) solely to retrieve public market price data. No user or visitor personal data is transmitted.
+This plugin connects to external third-party APIs from your WordPress server (via WP-Cron and server-side HTTP GET requests) solely to retrieve public market price data. No user, visitor, or site tracking data is sent to any external service.
 
 * **TGJU (Iranian Gold and Currency Information Network)**
   * Endpoints: `https://call.tgju.org/ajax.json`, `https://call1.tgju.org/ajax.json`
-  * Used when the source mode is set to `tgju` (or as a USD rate fallback) to fetch public gold, coin, silver, and currency prices.
-  * Website: https://www.tgju.org/
+  * Purpose & Data: Used when the source mode is set to `tgju` (or as a USD rate fallback) to fetch public gold, coin, silver, and currency prices. Only an empty server-side HTTP GET request is sent; no user data is transmitted.
+  * Terms & Policies: https://www.tgju.org/terms (TGJU does not publish a separate privacy policy URL; no personal data is sent by this plugin.)
 
 * **Nobitex**
   * Endpoints: `https://api.nobitex.ir/v2/orderbook/USDTIRT`, `https://api.nobitex.ir/v2/orderbook/BTCIRT`
-  * Used to fetch public USDT/IRT and BTC/IRT orderbook rates for currency conversion and Bitcoin pricing.
-  * Terms & Privacy: https://nobitex.ir/terms/ | https://nobitex.ir/privacy/
+  * Purpose & Data: Used to fetch public USDT/IRT and BTC/IRT orderbook rates for currency conversion and Bitcoin pricing. Only a server-side HTTP GET request is sent; no user data is transmitted.
+  * Terms & Policies: https://nobitex.ir/policies/terms/ | https://nobitex.ir/policies/
 
 * **Gold-API**
   * Endpoint: `https://api.gold-api.com/price/`
-  * Used when the source mode is set to `international` to fetch global gold and silver spot prices in USD.
-  * Website: https://www.gold-api.com/
+  * Purpose & Data: Used when the source mode is set to `international` to fetch global gold and silver spot prices in USD. Only the metal symbol (`XAU` or `XAG`) is requested via server-side GET; no user data is transmitted.
+  * Terms of Service: https://www.gold-api.com/terms
+  * Privacy Policy: https://www.gold-api.com/privacy
 
 * **Coinbase**
   * Endpoint: `https://api.coinbase.com/v2/prices/BTC-USD/spot`
-  * Used as a fallback to fetch the public BTC/USD spot price.
-  * Terms & Privacy: https://www.coinbase.com/legal/user_agreement | https://www.coinbase.com/legal/privacy
+  * Purpose & Data: Used as a fallback to fetch the public BTC/USD spot price. Only a server-side HTTP GET request is sent; no user data is transmitted.
+  * Terms of Service: https://www.coinbase.com/legal/user_agreement
+  * Privacy Policy: https://www.coinbase.com/legal/privacy
 
 * **Custom API (Optional)**
   * If you choose the `custom_api` mode, the plugin sends requests only to the HTTPS endpoint you configure in the plugin settings.
@@ -70,6 +72,11 @@ Use the `[gharoon_prices]` shortcode for a compact bar, or `[gharoon_prices layo
 Yes. Select **Manual** as the price source in the plugin settings and enter your desired prices.
 
 == Changelog ==
+
+= 1.1.1 =
+* Enqueued admin menu icon inline styles properly via `wp_add_inline_style()`.
+* Removed external CDN font loading to comply with WordPress.org no-offloading guidelines.
+* Updated `readme.txt` external service disclosures with verified Terms/Privacy links.
 
 = 1.0.9 =
 * Prepared plugin metadata and external service disclosures for WordPress.org repository submission.
