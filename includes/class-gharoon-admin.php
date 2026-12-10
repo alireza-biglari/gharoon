@@ -23,7 +23,7 @@ class Gharoon_Admin {
 		$this->api = $api;
 
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
-		add_action( 'admin_head', array( $this, 'style_admin_menu_icon' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'update_option_' . GHAROON_OPTION_NAME, array( $this, 'clear_cache_on_save' ), 10, 2 );
 		add_action( 'admin_post_gharoon_refresh_prices', array( $this, 'handle_force_refresh' ) );
@@ -45,10 +45,25 @@ class Gharoon_Admin {
 	}
 
 	/**
-	 * تنظیم اندازه و ظاهر آیکون منوی قارون در سایدبار پیشخوان
+	 * بارگذاری استایل آیکون منوی قارون و فونت صفحه تنظیمات
+	 *
+	 * @param string $hook_suffix پسوند صفحه پیشخوان
 	 */
-	public function style_admin_menu_icon() {
-		echo '<style>#adminmenu .toplevel_page_gharoon-settings .wp-menu-image img{width:20px;height:20px;padding:7px 0 0;border-radius:4px;object-fit:cover;opacity:1;}</style>';
+	public function enqueue_admin_assets( $hook_suffix ) {
+		wp_register_style( 'gharoon-admin-menu', false, array(), GHAROON_VERSION );
+		wp_enqueue_style( 'gharoon-admin-menu' );
+		wp_add_inline_style(
+			'gharoon-admin-menu',
+			'#adminmenu .toplevel_page_gharoon-settings .wp-menu-image img{width:20px;height:20px;padding:7px 0 0;border-radius:4px;object-fit:cover;opacity:1;}'
+		);
+
+		if ( 'toplevel_page_gharoon-settings' !== $hook_suffix ) {
+			return;
+		}
+		wp_add_inline_style(
+			'gharoon-admin-menu',
+			'.toplevel_page_gharoon-settings .wrap, .toplevel_page_gharoon-settings .wrap * { font-family: "Vazirmatn", Vazir, Tahoma, sans-serif; } .toplevel_page_gharoon-settings code { font-family: monospace !important; }'
+		);
 	}
 
 	/**

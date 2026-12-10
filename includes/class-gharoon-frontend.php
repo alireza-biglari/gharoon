@@ -36,25 +36,13 @@ class Gharoon_Frontend {
 	 */
 	public function enqueue_assets() {
 		$settings    = gharoon_get_settings();
-		$load_fonts  = apply_filters( 'gharoon_load_google_fonts', false );
-		$style_deps  = array();
 		$refresh_raw = absint( $settings['auto_refresh_sec'] );
 		$refresh_sec = $refresh_raw > 0 ? max( 15, $refresh_raw ) : 0;
-
-		if ( $load_fonts ) {
-			wp_register_style(
-				'gharoon-vazirmatn',
-				'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap',
-				array(),
-				null
-			);
-			$style_deps[] = 'gharoon-vazirmatn';
-		}
 
 		wp_register_style(
 			'gharoon-style',
 			GHAROON_PLUGIN_URL . 'assets/css/gharoon-style.css',
-			$style_deps,
+			array(),
 			GHAROON_VERSION
 		);
 
